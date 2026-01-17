@@ -1,0 +1,581 @@
+================================================================================
+CATÁLOGO LUMIMUNDO - DISEÑO MINIMALISTA NEGRO Y DORADO
+================================================================================
+Fecha: 2024
+Descripción: Catálogo web elegante y minimalista con paleta de colores negro y dorado
+
+================================================================================
+ARCHIVO: index.html
+================================================================================
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumimundo - Catálogo de Productos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1 class="logo">Lumimundo</h1>
+            <p class="tagline">Iluminando tu mundo</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="filters">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Buscar productos..." />
+            </div>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">Todos</button>
+                <button class="filter-btn" data-category="lamparas">Lámparas</button>
+                <button class="filter-btn" data-category="bombillas">Bombillas</button>
+                <button class="filter-btn" data-category="decoracion">Decoración</button>
+                <button class="filter-btn" data-category="exterior">Exterior</button>
+            </div>
+        </section>
+
+        <section class="products-grid" id="productsGrid">
+            <!-- Los productos se cargarán dinámicamente aquí -->
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Lumimundo. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
+================================================================================
+ARCHIVO: styles.css
+================================================================================
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background: #000000;
+    min-height: 100vh;
+    color: #e5e5e5;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+header {
+    background: #000000;
+    padding: 60px 0 40px 0;
+    margin-bottom: 80px;
+    border-bottom: 1px solid rgba(201, 169, 97, 0.2);
+}
+
+.logo {
+    font-size: 2rem;
+    color: #c9a961;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 300;
+    letter-spacing: 2px;
+}
+
+.tagline {
+    text-align: center;
+    color: rgba(201, 169, 97, 0.6);
+    font-size: 0.875rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.filters {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 60px;
+}
+
+.search-box {
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 16px 0;
+    border: none;
+    border-bottom: 1px solid rgba(201, 169, 97, 0.3);
+    border-radius: 0;
+    font-size: 0.95rem;
+    background: transparent;
+    color: #e5e5e5;
+    transition: all 0.3s ease;
+    font-weight: 300;
+}
+
+.search-box input::placeholder {
+    color: rgba(201, 169, 97, 0.4);
+    font-weight: 300;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-bottom-color: #c9a961;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    justify-content: center;
+}
+
+.filter-btn {
+    padding: 12px 24px;
+    border: none;
+    background: transparent;
+    color: rgba(201, 169, 97, 0.5);
+    border-radius: 0;
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 300;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+}
+
+.filter-btn::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1px;
+    background: #c9a961;
+    transition: width 0.3s ease;
+}
+
+.filter-btn:hover {
+    color: #c9a961;
+}
+
+.filter-btn:hover::after {
+    width: 60%;
+}
+
+.filter-btn.active {
+    color: #c9a961;
+}
+
+.filter-btn.active::after {
+    width: 60%;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 40px;
+    margin-bottom: 80px;
+}
+
+.product-card {
+    background: transparent;
+    border-radius: 0;
+    overflow: hidden;
+    border: 1px solid rgba(201, 169, 97, 0.1);
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    border-color: rgba(201, 169, 97, 0.3);
+}
+
+.product-image {
+    width: 100%;
+    height: 280px;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    border-bottom: 1px solid rgba(201, 169, 97, 0.1);
+    transition: all 0.4s ease;
+}
+
+.product-card:hover .product-image {
+    background: #111111;
+}
+
+.product-info {
+    padding: 28px 24px;
+}
+
+.product-category {
+    color: rgba(201, 169, 97, 0.6);
+    font-size: 0.75rem;
+    font-weight: 300;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.product-name {
+    font-size: 1.125rem;
+    font-weight: 400;
+    margin-bottom: 16px;
+    color: #e5e5e5;
+    line-height: 1.4;
+}
+
+.product-description {
+    color: rgba(229, 229, 229, 0.6);
+    font-size: 0.875rem;
+    margin-bottom: 24px;
+    line-height: 1.6;
+    font-weight: 300;
+}
+
+.product-price {
+    font-size: 1.25rem;
+    font-weight: 300;
+    color: #c9a961;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.product-stock {
+    font-size: 0.75rem;
+    padding: 0;
+    border-radius: 0;
+    display: inline-block;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+.stock-available {
+    background: transparent;
+    color: rgba(201, 169, 97, 0.6);
+    border: none;
+}
+
+.stock-low {
+    background: transparent;
+    color: rgba(201, 169, 97, 0.5);
+    border: none;
+}
+
+.stock-out {
+    background: transparent;
+    color: rgba(229, 229, 229, 0.3);
+    border: none;
+}
+
+.no-products {
+    text-align: center;
+    padding: 100px 20px;
+    background: transparent;
+    border-radius: 0;
+    color: rgba(201, 169, 97, 0.5);
+    font-size: 0.95rem;
+    border: none;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+}
+
+footer {
+    background: transparent;
+    padding: 60px 0;
+    text-align: center;
+    color: rgba(201, 169, 97, 0.4);
+    margin-top: 80px;
+    border-top: 1px solid rgba(201, 169, 97, 0.1);
+    font-size: 0.75rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 0 24px;
+    }
+    
+    header {
+        padding: 40px 0 30px 0;
+        margin-bottom: 50px;
+    }
+    
+    .logo {
+        font-size: 1.5rem;
+    }
+    
+    .filters {
+        margin-bottom: 40px;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+    
+    .filter-buttons {
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .filter-btn {
+        padding: 10px 20px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+}
+
+================================================================================
+ARCHIVO: app.js
+================================================================================
+
+// Variables globales
+let productosFiltrados = [...productos];
+const searchInput = document.getElementById('searchInput');
+const filterButtons = document.querySelectorAll('.filter-btn');
+const productsGrid = document.getElementById('productsGrid');
+
+// Función para renderizar productos
+function renderizarProductos(productosArray) {
+    if (productosArray.length === 0) {
+        productsGrid.innerHTML = '<div class="no-products">No se encontraron productos que coincidan con tu búsqueda.</div>';
+        return;
+    }
+
+    productsGrid.innerHTML = productosArray.map(producto => {
+        const stockClass = producto.stock === 'disponible' ? 'stock-available' : 
+                          producto.stock === 'bajo' ? 'stock-low' : 'stock-out';
+        const stockText = producto.stock === 'disponible' ? 'En stock' : 
+                         producto.stock === 'bajo' ? 'Stock bajo' : 'Agotado';
+
+        return `
+            <div class="product-card">
+                <div class="product-image">
+                    ${producto.emoji}
+                </div>
+                <div class="product-info">
+                    <div class="product-category">${producto.categoria}</div>
+                    <h3 class="product-name">${producto.nombre}</h3>
+                    <p class="product-description">${producto.descripcion}</p>
+                    <div class="product-price">$${producto.precio.toFixed(2)}</div>
+                    <span class="product-stock ${stockClass}">${stockText}</span>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+// Función de búsqueda
+function buscarProductos(termino) {
+    const terminoLower = termino.toLowerCase().trim();
+    
+    if (terminoLower === '') {
+        return productosFiltrados;
+    }
+
+    return productosFiltrados.filter(producto => 
+        producto.nombre.toLowerCase().includes(terminoLower) ||
+        producto.descripcion.toLowerCase().includes(terminoLower) ||
+        producto.categoria.toLowerCase().includes(terminoLower)
+    );
+}
+
+// Función de filtrado por categoría
+function filtrarPorCategoria(categoria) {
+    if (categoria === 'all') {
+        productosFiltrados = [...productos];
+    } else {
+        productosFiltrados = productos.filter(producto => producto.categoria === categoria);
+    }
+    
+    const terminoBusqueda = searchInput.value;
+    const productosBuscados = buscarProductos(terminoBusqueda);
+    renderizarProductos(productosBuscados);
+}
+
+// Event listeners
+searchInput.addEventListener('input', (e) => {
+    const termino = e.target.value;
+    const productosBuscados = buscarProductos(termino);
+    renderizarProductos(productosBuscados);
+});
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        // Remover clase active de todos los botones
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        // Agregar clase active al botón clickeado
+        button.classList.add('active');
+        
+        const categoria = button.getAttribute('data-category');
+        filtrarPorCategoria(categoria);
+    });
+});
+
+// Inicializar con todos los productos
+renderizarProductos(productos);
+
+================================================================================
+ARCHIVO: products.js
+================================================================================
+
+// Catálogo de productos de Lumimundo
+const productos = [
+    {
+        id: 1,
+        nombre: "Lámpara de Pie Moderna",
+        categoria: "lamparas",
+        descripcion: "Lámpara de pie con diseño minimalista, perfecta para iluminar tu sala de estar.",
+        precio: 89.99,
+        stock: "disponible",
+        emoji: "💡"
+    },
+    {
+        id: 2,
+        nombre: "Bombilla LED Inteligente",
+        categoria: "bombillas",
+        descripcion: "Bombilla LED con conexión WiFi, controlable desde tu smartphone.",
+        precio: 24.99,
+        stock: "disponible",
+        emoji: "💡"
+    },
+    {
+        id: 3,
+        nombre: "Lámpara de Techo Vintage",
+        categoria: "lamparas",
+        descripcion: "Hermosa lámpara de techo con estilo vintage, ideal para comedores.",
+        precio: 149.99,
+        stock: "bajo",
+        emoji: "🕯️"
+    },
+    {
+        id: 4,
+        nombre: "Lámpara de Mesa Decorativa",
+        categoria: "decoracion",
+        descripcion: "Lámpara de mesa con base de mármol y pantalla de tela elegante.",
+        precio: 59.99,
+        stock: "disponible",
+        emoji: "🪔"
+    },
+    {
+        id: 5,
+        nombre: "Foco LED Exterior",
+        categoria: "exterior",
+        descripcion: "Foco LED resistente a la intemperie, perfecto para jardines y patios.",
+        precio: 34.99,
+        stock: "disponible",
+        emoji: "🔦"
+    },
+    {
+        id: 6,
+        nombre: "Bombilla LED E27",
+        categoria: "bombillas",
+        descripcion: "Bombilla LED estándar E27, 12W equivalente a 100W, ahorro energético.",
+        precio: 8.99,
+        stock: "disponible",
+        emoji: "💡"
+    },
+    {
+        id: 7,
+        nombre: "Lámpara Colgante Industrial",
+        categoria: "lamparas",
+        descripcion: "Lámpara colgante estilo industrial con cable visible, muy de moda.",
+        precio: 119.99,
+        stock: "bajo",
+        emoji: "🪔"
+    },
+    {
+        id: 8,
+        nombre: "Guirnalda LED Decorativa",
+        categoria: "decoracion",
+        descripcion: "Guirnalda de luces LED de 5 metros, perfecta para decorar interiores.",
+        precio: 19.99,
+        stock: "disponible",
+        emoji: "✨"
+    },
+    {
+        id: 9,
+        nombre: "Lámpara Solar de Jardín",
+        categoria: "exterior",
+        descripcion: "Lámpara solar para jardín, se carga durante el día y se enciende automáticamente.",
+        precio: 29.99,
+        stock: "disponible",
+        emoji: "🌞"
+    },
+    {
+        id: 10,
+        nombre: "Bombilla RGB Multicolor",
+        categoria: "bombillas",
+        descripcion: "Bombilla LED RGB con más de 16 millones de colores, control por app.",
+        precio: 32.99,
+        stock: "disponible",
+        emoji: "🌈"
+    },
+    {
+        id: 11,
+        nombre: "Lámpara de Lectura Articulada",
+        categoria: "lamparas",
+        descripcion: "Lámpara de escritorio con brazo articulado, ideal para leer y trabajar.",
+        precio: 45.99,
+        stock: "disponible",
+        emoji: "📖"
+    },
+    {
+        id: 12,
+        nombre: "Candelabro Decorativo",
+        categoria: "decoracion",
+        descripcion: "Candelabro de diseño moderno con 5 brazos, perfecto para crear ambiente.",
+        precio: 79.99,
+        stock: "agotado",
+        emoji: "🕯️"
+    }
+];
+
+================================================================================
+CARACTERÍSTICAS DEL DISEÑO
+================================================================================
+
+- Estilo: Minimalista y elegante
+- Paleta de colores: Negro (#000000) y Dorado (#c9a961)
+- Tipografía: Fuentes del sistema, peso ligero (300-400)
+- Diseño responsive: Adaptable a móviles y tablets
+- Funcionalidades:
+  * Búsqueda en tiempo real
+  * Filtrado por categorías
+  * Grid de productos responsive
+  * Efectos hover sutiles
+  * Animaciones suaves
+
+- Estructura de archivos:
+  * index.html - Estructura HTML
+  * styles.css - Estilos CSS
+  * app.js - Lógica JavaScript
+  * products.js - Base de datos de productos
+
+================================================================================
+FIN DEL DOCUMENTO
+================================================================================
